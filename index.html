@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>돈로그 - 나의 가계부</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- 로그인 전 화면 -->
+        <section id="auth-section" class="auth-section">
+            <header>
+                <h1>돈로그</h1>
+                <p>나의 수입과 지출을 기록해 보세요.</p>
+            </header>
+
+            <div class="auth-card">
+                <h2 id="auth-title">로그인</h2>
+
+                <div class="input-group">
+                    <label for="auth-email">이메일</label>
+                    <input
+                        type="email"
+                        id="auth-email"
+                        placeholder="이메일을 입력하세요"
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="auth-password">비밀번호</label>
+                    <input
+                        type="password"
+                        id="auth-password"
+                        placeholder="비밀번호를 입력하세요"
+                    >
+                </div>
+
+                <button id="auth-button" class="add-button">
+                    로그인
+                </button>
+
+                <p class="auth-switch">
+                    <span id="auth-switch-text">아직 회원이 아니신가요?</span>
+                    <button id="auth-switch-button">회원가입</button>
+                </p>
+
+                <p id="auth-message" class="auth-message"></p>
+            </div>
+        </section>
+
+
+        <!-- 로그인 후 가계부 화면 -->
+        <section id="app-section" style="display: none;">
+
+            <header class="app-header">
+                <div>
+                    <h1>돈로그</h1>
+                    <p>나의 수입과 지출을 기록해 보세요.</p>
+                    <p id="user-email" class="user-email"></p>
+                </div>
+
+                <button id="logout-button" class="logout-button">
+                    로그아웃
+                </button>
+            </header>
+
+
+            <!-- 내역 입력 영역 -->
+            <section class="input-section">
+                <h2>내역 입력</h2>
+
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label for="date">날짜</label>
+                        <input type="date" id="date">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="type">구분</label>
+                        <select id="type">
+                            <option value="수입">수입</option>
+                            <option value="지출" selected>지출</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="category">카테고리</label>
+                        <select id="category"></select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="content">내용</label>
+                        <input type="text" id="content" placeholder="예: 점심 식사">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="amount">금액</label>
+                        <input type="number" id="amount" placeholder="금액 입력" min="1">
+                    </div>
+                </div>
+
+                <button id="add-button" class="add-button">추가</button>
+            </section>
+
+
+            <!-- 수입 / 지출 / 잔액 요약 -->
+            <section class="summary-section">
+                <h2>내 돈 현황</h2>
+
+                <div class="summary-container">
+                    <div class="summary-card">
+                        <p>총수입</p>
+                        <strong id="total-income">0원</strong>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>총지출</p>
+                        <strong id="total-expense">0원</strong>
+                    </div>
+
+                    <div class="summary-card balance-card">
+                        <p>잔액</p>
+                        <strong id="total-balance">0원</strong>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- 잔액 경고 메시지 -->
+            <div id="balance-warning" class="balance-warning" style="display: none;">
+                ⚠️ 지출이 수입보다 많아요
+            </div>
+
+
+            <!-- 내역 목록 -->
+            <section class="list-section">
+                <h2>내역 목록</h2>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>날짜</th>
+                                <th>구분</th>
+                                <th>카테고리</th>
+                                <th>내용</th>
+                                <th>금액</th>
+                                <th>삭제</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="transaction-list"></tbody>
+                    </table>
+                </div>
+
+                <!-- 내역 건수 -->
+                <div id="transaction-count" class="transaction-count">
+                    내역 총 0건 - 수입 0건, 지출 0건
+                </div>
+
+                <!-- 전체 삭제 -->
+                <div class="delete-all-container">
+                    <button id="delete-all-button" class="delete-all-button">
+                        전체 삭제
+                    </button>
+                </div>
+            </section>
+
+        </section>
+
+    </div>
+
+
+    <!-- Supabase 라이브러리 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- 돈로그 JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>

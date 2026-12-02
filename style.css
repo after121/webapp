@@ -1,0 +1,340 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px 15px;
+    background-color: #f3f8f3;
+    font-family: Arial, "Malgun Gothic", sans-serif;
+    color: #333;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    margin-bottom: 8px;
+    color: #2e8b57;
+    font-size: 32px;
+}
+
+header p {
+    color: #777;
+}
+
+h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+/* 로그인 화면 */
+.auth-section {
+    max-width: 450px;
+    margin: 50px auto;
+}
+
+.auth-card {
+    padding: 30px;
+    background-color: white;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.auth-card h2 {
+    text-align: center;
+}
+
+.auth-card .input-group {
+    margin-bottom: 18px;
+}
+
+.auth-switch {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.auth-switch button {
+    border: none;
+    background: none;
+    color: #2e8b57;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.auth-message {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #dc2626;
+}
+
+/* 로그인 후 상단 */
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.user-email {
+    font-size: 13px;
+    color: #2e8b57;
+}
+
+/* 로그아웃 버튼 */
+.logout-button {
+    padding: 10px 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: white;
+    color: #555;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.logout-button:hover {
+    background-color: #eee;
+}
+
+/* 입력 / 요약 / 목록 카드 */
+.input-section,
+.summary-section,
+.list-section {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* 입력 영역 */
+.input-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.input-group label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+/* 추가 버튼 */
+.add-button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background-color: #2e8b57;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.add-button:hover {
+    background-color: #246b43;
+}
+
+/* 수입 / 지출 / 잔액 요약 */
+.summary-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.summary-card {
+    padding: 18px 10px;
+    background-color: #f7faf7;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.summary-card p {
+    margin: 0 0 10px;
+    color: #777;
+    font-size: 14px;
+}
+
+.summary-card strong {
+    font-size: 18px;
+}
+
+#total-income {
+    color: #2563eb;
+}
+
+#total-expense {
+    color: #dc2626;
+}
+
+#total-balance {
+    color: #2e8b57;
+}
+
+.balance-card {
+    background-color: #edf7ef;
+}
+
+/* 잔액 경고 */
+.balance-warning {
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    background-color: #fff0f0;
+    color: #dc2626;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* 내역 테이블 */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+th,
+td {
+    padding: 13px 10px;
+    border-bottom: 1px solid #eee;
+    text-align: center;
+    font-size: 14px;
+}
+
+th {
+    background-color: #f7faf7;
+}
+
+.income {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.expense {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+.empty-message {
+    padding: 30px 10px;
+    color: #999;
+    text-align: center;
+}
+
+/* 개별 삭제 버튼 */
+.delete-button {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 6px;
+    background-color: #fee2e2;
+    color: #dc2626;
+    cursor: pointer;
+}
+
+.delete-button:hover {
+    background-color: #fecaca;
+}
+
+/* 내역 건수 */
+.transaction-count {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+    color: #666;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* 전체 삭제 버튼 */
+.delete-all-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 15px;
+}
+
+.delete-all-button {
+    padding: 10px 20px;
+    border: 1px solid #dc2626;
+    border-radius: 8px;
+    background-color: white;
+    color: #dc2626;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.delete-all-button:hover {
+    background-color: #dc2626;
+    color: white;
+}
+
+/* 모바일 화면 */
+@media (max-width: 600px) {
+    body {
+        padding: 20px 10px;
+    }
+
+    .auth-card {
+        padding: 22px;
+    }
+
+    .app-header {
+        align-items: flex-start;
+    }
+
+    .input-section,
+    .summary-section,
+    .list-section {
+        padding: 18px;
+    }
+
+    .input-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-card strong {
+        font-size: 15px;
+    }
+
+    th,
+    td {
+        padding: 10px 7px;
+        font-size: 12px;
+    }
+}
